@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Social Media App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-root">
+
+    <section id="auth-section" class="auth-section">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <p class="hero-badge">SocialHub • By Saad Ismail</p>
+          <h1 class="hero-title">Your Next Social Life Adventure</h1>
+          <p class="hero-subtitle">
+            Share moments, react with friends, and explore a playful social feed – all built with pure
+            HTML, CSS &amp; JavaScript.
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn hero-cta-primary" id="hero-start-btn">Get Started</button>
+            <button type="button" class="btn hero-cta-secondary" id="hero-learn-btn">Learn More</button>
+          </div>
+        </div>
+
+        <div class="hero-auth-card-wrap">
+          <div class="auth-card">
+            <h1 class="app-title">Mini Social Media</h1>
+            <div class="auth-tabs">
+              <button id="tab-signup" class="auth-tab active" type="button">Signup</button>
+              <button id="tab-login" class="auth-tab" type="button">Login</button>
+            </div>
+
+
+            <form id="signup-form" class="auth-form">
+              <div class="form-group">
+                <label for="signup-name">Name</label>
+                <input id="signup-name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input id="signup-email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input id="signup-password" type="password" required placeholder="Choose a password" />
+              </div>
+              <button type="submit" class="btn primary-btn full-width">Create account</button>
+            </form>
+
+
+            <form id="login-form" class="auth-form hidden">
+              <div class="form-group">
+                <label for="login-email">Email</label>
+                <input id="login-email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password</label>
+                <input id="login-password" type="password" required placeholder="Your password" />
+              </div>
+              <button type="submit" class="btn primary-btn full-width">Login</button>
+            </form>
+
+            <p id="auth-message" class="auth-message"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="feed-section" class="feed-section hidden">
+      <header class="feed-header">
+        <div class="feed-header-left">
+          <h1 class="app-title">Mini Social Media</h1>
+          <p id="welcome-text" class="welcome-text"></p>
+        </div>
+        <div class="feed-header-right">
+          <button id="logout-btn" class="btn ghost-btn" type="button">Logout</button>
+        </div>
+      </header>
+
+
+      <section class="controls-bar">
+        <div class="controls-left">
+          <input id="search-input" type="text" class="search-input" placeholder="Search posts..." />
+        </div>
+        <div class="controls-right">
+          <label for="sort-select" class="sort-label">Sort by:</label>
+          <select id="sort-select" class="sort-select">
+            <option value="latest">Latest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="most-liked">Most liked</option>
+          </select>
+        </div>
+      </section>
+
+
+      <section class="create-post">
+        <h2>Create a Post</h2>
+        <form id="create-post-form" class="create-post-form">
+          <textarea id="post-text" rows="3" placeholder="What's on your mind?" required></textarea>
+          <div class="form-row">
+            <input id="post-image-url" type="url" placeholder="Image URL (optional)" />
+          </div>
+          <div class="form-row form-row-space-between">
+            <div class="emoji-row">
+              <button type="button" class="emoji-btn" data-emoji="😀">😀</button>
+              <button type="button" class="emoji-btn" data-emoji="😂">😂</button>
+              <button type="button" class="emoji-btn" data-emoji="😍">😍</button>
+              <button type="button" class="emoji-btn" data-emoji="🔥">🔥</button>
+              <button type="button" class="emoji-btn" data-emoji="😢">😢</button>
+            </div>
+            <button type="submit" class="btn primary-btn">Post</button>
+          </div>
+        </form>
+      </section>
+
+
+      <section class="posts-section">
+        <h2 class="sr-only">Posts feed</h2>
+        <div id="posts-container" class="posts-container"></div>
+      </section>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
